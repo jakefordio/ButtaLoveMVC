@@ -17,6 +17,7 @@ namespace ButtaLoveMVC.ViewModels
         [Required]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm Password")]
+        [Compare(nameof(Password), ErrorMessage = "Passwod and Confirm Password must match")]
         public string ConfirmPassword { get; set; }
 
         [Display(Name = "Street Address")]

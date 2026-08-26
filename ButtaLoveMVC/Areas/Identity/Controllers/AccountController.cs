@@ -25,7 +25,7 @@ namespace ButtaLoveMVC.Areas.Identity.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register([FromBody]RegisterViewModel vModel)
         {
-            //add more validation for password, etc.
+            //ALSO ADD GIT IGNORE/FIX GITSHIT
             if(ModelState.IsValid)
             {
                 AppUser user = new()
@@ -43,9 +43,14 @@ namespace ButtaLoveMVC.Areas.Identity.Controllers
 
                 if (result.Succeeded)
                 {
-                    await _signInManager.SignInAsync(user, isPersistent: false);
-                        
-                    return RedirectToAction("Index", "Home", new { area = "Customer" });
+                    await _signInManager.SignInAsync(user, isPersistent: true);
+
+                    // Return JSON instead of a Redirect
+                    return Json(new
+                    {
+                        success = true,
+                        redirectUrl = Url.Action("Index", "Home", new { area = "Customer" })
+                    });
                 }
 
                 //add any errors to modelstate

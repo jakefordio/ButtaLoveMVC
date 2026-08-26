@@ -37,7 +37,6 @@ async function registerUser(event) {
     try {
         //validate anti forgery token
         const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
-        //fetch request to the register method of account controller
         const response = await fetch(actionPath, {
             method: "POST",
             headers: {
@@ -47,15 +46,20 @@ async function registerUser(event) {
                 "X-XSRF-TOKEN": token
             },
             body: JSON.stringify(vModel)
-        })
+        });
 
-        if (!response.ok) {
+        if (response.ok) {
+            const result = await response.json(); // This will now work!
+
+            if (result.success) {
+                loader.hide();
+                // Manually redirect the browser to the Home page
+                window.location.href = result.redirectUrl;
+            }
+        } else {
             loader.hide();
-            throw new Error(`HTTP error! Status: ${response.status}`);
+            // Handle validation errors here
         }
-        loader.hide();
-        const result = await response.json();   // Server's response parsed as JS object
-        console.log('Success:', result);
 
     } catch (err) {
         loader.hide();
