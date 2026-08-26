@@ -1,0 +1,47 @@
+﻿@model HomeViewModel
+
+<section id="homeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: url('/images/carousel/assortment_slide.jpg');">
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="caption_heading">Assortments</h5>
+                <p>All of your favorite ButtaLoveMVC products in your own assortment!</p>
+            </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('/images/carousel/soap_slide.jpg');">
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="caption_heading">Soaps</h5>
+                <p>Custom-made soaps of any fragrance</p>
+            </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('/images/carousel/giftset_slide.jpg');">
+            <div class="carousel-caption d-none d-md-block">
+                <h5 class="caption_heading">Gift Baskets</h5>
+                <p>Gift baskets for a special event or occasion.. for that special someone</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</section>
+<section id="homeSeasonals">
+    <div class="container px-4">
+        <h2 class="text-center text-dark">@Html.Raw(Model.CurrentSeason)</h2>
+        <div id="seasonals" class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+        </div>
+    </div>
+</section>

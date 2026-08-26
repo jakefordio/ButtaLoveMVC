@@ -1,0 +1,103 @@
+﻿@model RegisterViewModel
+
+@{
+    Layout = null;
+}
+<!-- Modal -->
+<div class="modal fade" id="userRegisterModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="userRegisterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+            <form asp-area="Identity" asp-controller="Account" asp-action="Register" id="userRegisterForm" class="p-1" data-action="@Url.Action("Register", "Account", new { area = "Identity" })">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-5" id="staticBackdropLabel">Create an Account</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="FirstName" class="form-label required"></label>
+                            <input asp-for="FirstName" type="text" class="form-control">
+                            <div id="firstNameHelp" class="form-text">
+                                Your first name.
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="LastName" class="form-label control-label required"></label>
+                            <input asp-for="LastName" class="form-control" />
+                            <div id="lastNameHelp" class="form-text">
+                                Your last name.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label asp-for="Email" class="form-label control-label required"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <div id="emailHelp" class="form-text">
+                                A unique email address used with your password to login.
+                            </div>
+                        </div>
+                        <div class="mb-3 col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label control-label required"></label>
+                            <input asp-for="PhoneNumber" type="tel" class="form-control" />
+                            <div id="phoneHelp" class="form-text">
+                                Your phone number used to get updates on any of your orders.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label asp-for="Password" class="form-label control-label required"></label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="(e.g., Butta!2026)" aria-describedby="passwordHelp" />
+                            <div id="passwordHelp" class="form-text">
+                                Use 6 or more characters with a mix of letters, numbers, and symbols to keep your ButtaLoveMVC account secure.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label control-label required"></label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="(e.g., Butta!2026)" aria-describedby="confirmPasswordHelp" />
+                        <div id="confirmPasswordHelp" class="form-text">
+                            Use 6 or more characters with a mix of letters, numbers, and symbols to keep your ButtaLoveMVC account secure.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="BirthMonth" class="form-label">Birth Month *</label>
+                            <select asp-for="BirthMonth" class="form-select">
+                                <option value="">Select Month</option>
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i">@System.Globalization.DateTimeFormatInfo.CurrentInfo.GetMonthName(i)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="BirthMonth" class="text-danger"></span>
+                            <div class="form-text">Your birth month, used for promo deals.</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="BirthDay" class="form-label">Birth Day *</label>
+                            <select asp-for="BirthDay" class="form-select">
+                                <option value="">Select Day</option>
+                                @for (int i = 1; i <= 31; i++)
+                                {
+                                    <option value="@i">@i</option>
+                                }
+                            </select>
+                            <span asp-validation-for="BirthDay" class="text-danger"></span>
+                            <div class="form-text">Your birth day, used for promo deals.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="register"
+                            type="submit"
+                            class="btn btn-primary w-25">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>

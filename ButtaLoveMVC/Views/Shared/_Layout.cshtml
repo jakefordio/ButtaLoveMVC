@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- A concise summary of the page content (Under 160 characters, includes keywords). -->
+    <meta name="description" content="ButtaLoveMVC Mantequilla-Amor is an online store specializing in Body Butter, Scrubs, Soaps, Lotions, etc">
+    <meta name="author" content="Annessia Scott" />
+    <link rel="canonical" href="https://www.buttalovemanteqilla-amor.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Optional: Open Graph and Twitter Card tags for social media sharing -->
+    <meta property="og:title" content="ButtaLoveMVC Mantequilla-Amor">
+    <meta property="og:description" content="ButtaLoveMVC Mantequilla-Amor is an online store specializing in Body Butter, Scrubs, Soaps, Lotions, etc">
+    <meta property="og:image" content="~/images/buttalove-logo.png">
+    <meta name="twitter:card" content="summary_image">
+    <!-- (Under 60 characters, includes main keyword) -->
+    <title>@ViewData["Title"] | ButtaLove Mantequilla-Amor</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <script type="importmap"></script>
+    <!-- Bootstrap 5.3.8 -->
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons 1.13.1 -->
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+</head>
+<body data-home="@Url.Action("Index", "Home")">
+    <!-- Loading Overlay -->
+    <span id="loading_overlay"
+          class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-white bg-opacity-90"
+          style="z-index: 10">
+        <div class="text-center">
+            <!-- Using the 'text-primary' color (your Butta yellow) -->
+            <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div class="mt-2 fw-bold text-secondary">Preparing your ButtaLoveMVC...</div>
+        </div>
+    </span>
+    <header>
+        <div class="fixed-top bg-dark text-white py-1 shadow-sm infoBar">
+            <div class="container-fluid d-flex justify-content-between align-items-center flex-nowrap">
+
+                <!-- Social Media Icons (Left) -->
+                <div class="socialMedia d-flex gap-3 fs-5">
+                    <a target="_blank" href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                    <a target="_blank" href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                    <a target="_blank" href="#" class="text-white"><i class="bi bi-tiktok"></i></a>
+                </div>
+
+                <!-- Contact Info (Right) -->
+                <div class="d-flex gap-4 text-nowrap small fw-bold">
+                    <a href="tel:2561516664" class="text-white text-decoration-none contact">
+                        <i class="bi bi-telephone-fill"></i> (938)287-3507
+                        <a href="mailto:jakeford.web@gmail.com" class="text-white text-decoration-none d-none d-sm-block contact">
+                            <i class="bi bi-envelope-fill"></i> jakeford.web@gmail.com
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container px-4 px-lg-5">
+                    <button id="logoLink" class="navbar-brand" data-action="@Url.Action("Index", "Home")">
+                        <div class="logo-wrapper">
+                            <img src="~/images/buttalove-logo.png" class="logo-base" alt="ButtaLoveMVC Logo" />
+                            <img src="~/images/buttalove-logo-hover.png" class="logo-hover" alt="ButtaLoveMVC Logo Hover" />
+                        </div>
+                    </button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav_items"
+                            aria-controls="nav_items" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="nav_items">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <button class="nav-link link active" aria-current="page" data-action="@Url.Action("Index", "Home")">Home</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link link" data-action="@Url.Action("Index", "About")">About</button>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="products_dropdown" href="/" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">Products</a>
+                                <ul class="dropdown-menu" aria-labelledby="products_dropdown">
+                                    <li><button class="dropdown-item nav-link link" data-action="@Url.Action("Index", "Products")">All Products</button></li>
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                    <li><a class="dropdown-item nav-link link" data-action="@Url.Action("Index", "Products")">Popular Items</a></li>
+                                    <li><button class="dropdown-item nav-link link" data-action="@Url.Action("Index", "Products")">New Arrivals</button></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link link" data-action="@Url.Action("Index", "Contact")">Contact</button>
+                            </li>
+                        </ul>
+                        <div class="btn-group d-flex align-items-center gap-3" role="group" aria-label="User Menu">
+                            <!-- This line handles the Login/Register/Profile logic -->
+                            <partial name="~/Views/Shared/Users/_CurrentUser.cshtml" />
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- Content tag containing each page's HTML -->
+        <main id="content" class="container-fluid">
+            @RenderBody()
+        </main>
+
+        <div class="toast-container position-fixed top-50 start-50 translate-middle p-3" style="z-index: 9;">
+            <!-- Success Toast -->
+            <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header bg-success text-white">
+                    <strong class="me-auto">ButtaLoveMVC Success</strong>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body text-center" id="successToastMessage"></div>
+            </div>
+
+            <!-- Danger Toast -->
+            <div id="dangerToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header bg-danger text-white">
+                    <strong class="me-auto">ButtaLoveMVC Error</strong>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body text-center" id="dangerToastMessage"></div>
+            </div>
+        </div>
+
+        <!-- User Registration Modal -->
+        <partial name="~/Views/Shared/Users/_Register.cshtml" model="new RegisterViewModel()" />
+
+        <!-- Loading Overlay -->
+        <div id="loading_overlay"
+             class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-white bg-opacity-90"
+             style="z-index: 10">
+            <div class="text-center">
+                <!-- Using the 'text-primary' color (your Butta yellow) -->
+                <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2 fw-bold text-secondary">Preparing your ButtaLoveMVC...</div>
+            </div>
+        </div>
+
+        <footer class="border-top footer text-muted">
+            <h3 id="copyright">&copy; @DateTime.Now.Year.ToString() - <strong>ButtaLoveMVC</strong> Mantequilla-Amor </h3>
+        </footer>
+        <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="~/js/main.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

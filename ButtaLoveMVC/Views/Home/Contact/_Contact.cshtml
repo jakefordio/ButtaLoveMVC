@@ -1,0 +1,44 @@
+﻿@model ContactFormViewModel
+
+<form id="contact" class="g-3" data-action="@Url.Action("SendIt", "Contact")">
+    <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" type="text" class="form-control is-valid" placeholder="First Last">
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control is-valid" placeholder="your@emailaddress.com">
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+    <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label"></label>
+                <textarea asp-for="Message" class="form-control is-valid" rows="5"></textarea>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Send it</button>
+    </div>
+</form>

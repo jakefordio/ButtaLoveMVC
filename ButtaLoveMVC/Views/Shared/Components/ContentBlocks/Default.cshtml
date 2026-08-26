@@ -1,0 +1,15 @@
+﻿@model ContentBlocksViewModel
+@foreach (var block in Model.Blocks)
+{
+    <div class="content-block @block.CSSClassName" id="block-@block.Id">
+        @Html.Raw(block.HtmlContent)
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="admin-edit-overlay">
+                <a asp-area="Admin" asp-controller="Content" asp-action="Edit" asp-route-id="@block.Id"
+                   class="btn btn-sm btn-dark">Edit Block</a>
+            </div>
+        }
+    </div>
+}f

@@ -1,0 +1,158 @@
+﻿@model ProductDetailsViewModel
+
+<div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true" data-bs-theme="light" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header border-0 position-relative">
+                <div class="d-flex gap-2">
+                    @if (Model.IsBestSeller)
+                    {
+                        <span class="badge bg-success px-3 py-2 rounded-pill">
+                            <i class="bi bi-award-fill me-1"></i> Best Seller
+                        </span>
+                    }
+                    @if (Model.Product?.Season == "Summer")
+                    {
+                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                            <i class="bi bi-sun-fill me-1"></i> Summer Essential
+                        </span>
+                    }
+                </div>
+                <!-- Fixed Close Button -->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        style="position: absolute !important; right: 1.90em !important; top: 1.4rem !important; z-index: 1070 !important; width: 1.5em !important; height: 1.5em !important; background-size: 1.5em !important;"></button>
+            </div>
+
+            <div class="modal-body px-4 px-lg-5 py-0">
+                <div class="row gx-5">
+                    <!-- Left Column: Image Slideshow -->
+                    <div class="col-md-6">
+                        <div id="productCarousel" class="carousel slide carousel-fade shadow-sm rounded-4 overflow-hidden border border-dark" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                @if (Model.Product?.Images != null && Model.Product.Images.Any())
+                                {
+                                    for (int i = 0; i < Model.Product.Images.Count; i++)
+                                    {
+                                        var img = Model.Product.Images.ElementAt(i);
+                                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                                            <img src="@img.Url" class="d-block w-100" style="height: 550px; object-fit: cover;" alt="Product Image">
+                                        </div>
+                                    }
+                                }
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Info, Dynamic Selections, and Accordion -->
+                    <div class="col-md-6 py-4 py-lg-5">
+                        <h2 id="Name" class="mb-1 text-center">@Model.Product?.Name</h2>
+                        <section class="darkHighlight">
+                            <p id="Description" class="my-2">@Model.Product?.Description</p>
+                        </section>
+
+                        <!-- Details Accordion -->
+                        <div class="accordion accordion-flush mb-4" id="productDetailsAccordion">
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIngredients">Ingredients</button>
+                                </h2>
+                                <div id="collapseIngredients" class="accordion-collapse collapse" data-bs-parent="#productDetailsAccordion">
+                                    <div class="accordion-body small lora-font">@Model.Product?.Ingredients</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDirections">Directions</button>
+                                </h2>
+                                <div id="collapseDirections" class="accordion-collapse collapse" data-bs-parent="#productDetailsAccordion">
+                                    <div class="accordion-body small lora-font">@Model.Product?.Directions</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item bg-transparent">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDisclaimer">Disclaimer</button>
+                                </h2>
+                                <div id="collapseDisclaimer" class="accordion-collapse collapse" data-bs-parent="#productDetailsAccordion">
+                                    <div class="accordion-body x-small fst-italic">@Model.Product?.Disclaimer</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nested Row for Dynamic Selection -->
+                        <div class="row g-4 mb-1 py-2">
+                            <!-- Left: Dropdown Container -->
+                            <div class="col-md-7 border-end border-dark">
+                                <h6 class="text-uppercase text-center">Size</h6>
+                                <div id="selectionContainer">
+                                    <!-- Initial Row Template -->
+                                    <div class="selection-row mb-3 d-flex gap-2 align-items-center animate__animated animate__fadeIn" data-weight="0" data-price="0">
+                                        <div class="dropdown flex-grow-1">
+                                            <button class="btn btn-outline-light dropdown-toggle w-100 d-flex justify-content-between align-items-center rounded-0 py-2"
+                                                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="selected-text">
+                                                    <i class="bi bi-box-fill me-2"></i> Choose size...
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu w-100 rounded-0 shadow-sm border-dark dropdown-menu-dark">
+                                                @foreach (var cartItem in Model.Product?.SortedWeights)
+                                                {
+                                                    <li class="weightItem">
+                                                        <a class="dropdown-item d-flex justify-content-between align-items-center py-2 size-option"
+                                                           href="javascript:void(0)"
+                                                           data-cart-item-id="@cartItem.Id"
+                                                           data-weight="@cartItem.Weight"
+                                                           data-price="@cartItem.Price">
+                                                            <span>@cartItem.Weight oz</span>
+                                                            <i class="bi bi-currency-dollar price-icon"></i>@cartItem.Price.ToString("N2")
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                        <!-- Remove Button -->
+                                        <button type="button" class="btn btn-sm btn-outline-danger border-0 remove-row" data-action="@Url.Action("RemoveItems","Cart")">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Running Summary -->
+                            <div class="col-md-5 d-flex flex-column justify-content-center text-center">
+                                <h6 class="text-uppercase mb-3">New Items</h6>
+                                <div class="darkHighlight p-3 rounded">
+                                    <div class="mb-2">
+                                        <small class="text-uppercase d-block" style="font-size: 0.75rem;">Total Weight</small>
+                                        <span class="fs-6" id="totalWeightDisplay">0</span><small style="font-weight: bold;">oz</small>
+                                    </div>
+                                    <hr class="m-4 border-primary border-2">
+                                    <div>
+                                        <small class="text-uppercase d-block" style="font-size: 0.75rem;">Total Price</small>
+                                        <div class="product-price-container">
+                                            <i class="bi bi-currency-dollar price-icon fw-semibold"></i><span class="fs-6" id="totalPriceDisplay">0.00</span>
+                                        </div>
+                                    </div>
+                                    <button 
+                                        class="btn btn-primary btn-sm w-100 py-1 shadow-sm mt-auto addToCart disabled"
+                                        data-appuserid="@Model.AppUserId"
+                                        data-productid="@Model.Product.Id"
+                                        data-fragrance="@Model.Product.Fragrance"
+                                        data-action="@Url.Action("AddItems", "Cart")">
+                                            <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

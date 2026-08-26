@@ -1,0 +1,66 @@
+﻿@model ShoppingCartViewModel
+
+<div class="modal fade" id="shoppingCartModal" tabindex="-1" aria-hidden="true" data-bs-theme="light" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0 position-relative">
+                <div class="d-flex gap-2">
+@*                     @if (Model.IsBestSeller)
+                    {
+                        <span class="badge bg-success px-3 py-2 rounded-pill">
+                            <i class="bi bi-award-fill me-1"></i> Best Seller
+                        </span>
+                    }
+                    @if (Model.Product?.Season == "Summer")
+                    {
+                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                            <i class="bi bi-sun-fill me-1"></i> Summer Essential
+                        </span>
+                    } *@
+                    <h2 class="h2 text-center">Current Cart</h2>
+                </div>
+                <!-- Fixed Close Button -->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        style="position: absolute !important; right: 1.90em !important; top: 1.4rem !important; z-index: 1070 !important; width: 1.5em !important; height: 1.5em !important; background-size: 1.5em !important;"></button>
+            </div>
+
+            <div class="modal-body px-4 px-lg-5 py-0">
+                <div class="row gx-5">
+                    <!-- Table showing list of shopping cart items -->
+                    <div class="col-md-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">First</th>
+                                    <th scope="col">Last</th>
+                                    <th scope="col">Handle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Mark</td>
+                                    <td>Otto</td>
+                                    <td>ASS</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Jacob</td>
+                                    <td>Thornton</td>
+                                    <td>ASS</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>John</td>
+                                    <td>Doe</td>
+                                    <td>ASS</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

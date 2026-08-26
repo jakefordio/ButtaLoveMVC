@@ -1,0 +1,11 @@
+﻿namespace ButtaLoveMVC.Data
+{
+    public static class Statics
+    {
+        public static class Roles
+        {
+            public const string Admin = "Admin";
+            public const string Customer = "Customer";
+        }
+    }
+}
